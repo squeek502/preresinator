@@ -1029,7 +1029,7 @@ fn parseTarget(
     }
 
     if (m_args.len != 0) {
-        var llvm_to_index: std.StringHashMapUnmanaged(std.Target.Cpu.Feature.Set.Index) = .empty;
+        var llvm_to_index: std.hash_map.String(std.Target.Cpu.Feature.Set.Index) = .empty;
         defer llvm_to_index.deinit(d.comp.gpa);
 
         const features = arch.allFeaturesList();
@@ -1592,7 +1592,7 @@ fn processSource(
             }) catch {};
         }
 
-        var render_errors: Ir.Renderer.ErrorList = .{};
+        var render_errors: Ir.Renderer.ErrorList = .empty;
         defer {
             for (render_errors.values()) |msg| gpa.free(msg);
             render_errors.deinit(gpa);
